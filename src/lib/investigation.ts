@@ -1,11 +1,90 @@
-export const reviewedDate = "October 13, 2026";
-export const reviewedISODate = "2026-10-13";
+export const reviewedDate = "December 21, 2026";
+export const reviewedISODate = "2026-12-21";
 export const siteURL = "https://rep-omar.vercel.app";
 export const socialImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Follow The Money: Ilhan Omar, Tim Mynett and the Money Trail, by Apple Lamps" };
 
-export type SourceGroup = "Disclosures" | "Court and campaign records" | "Archived team" | "Reporting and responses" | "Mining appendix";
+export type SourceGroup = "House ethics review" | "Disclosures" | "Court and campaign records" | "Archived team" | "Reporting and responses" | "Mining appendix";
 export interface Source { label: string; href: string; kind: string; group: SourceGroup; date?: string }
+const ethicsExhibits = "https://ethics.house.gov/wp-content/uploads/2026/12/OCC-Report-and-Findings-Exhibits-Rep.-Omar.pdf";
+const bankerDocket = "https://www.courtlistener.com/docket/70132824/byjus-alpha-inc-v-banker/";
 export const sources = {
+  ethicsRelease: {
+    label: "House Ethics statement · December 17",
+    href: "https://ethics.house.gov/press-releases/statement-of-the-chairman-and-ranking-member-of-the-committee-on-ethics-regarding-representative-ilhan-omar/",
+    kind: "Committee statement", group: "House ethics review", date: "December 17, 2026",
+  },
+  occ: {
+    label: "OCC report and findings · 26-8032",
+    href: "https://ethics.house.gov/wp-content/uploads/2026/12/OCC-Report-and-Findings-Rep.-Omar.pdf",
+    kind: "Board report", group: "House ethics review", date: "Adopted June 24, 2026 · Released December 17, 2026",
+  },
+  exhibits: {
+    label: "All six exhibits · Interviews and email",
+    href: ethicsExhibits, kind: "OCC evidence", group: "House ethics review", date: "Released December 17, 2026",
+  },
+  accountantEmail: {
+    label: "Accountant’s email · Exhibit 5, p. 218",
+    href: ethicsExhibits + "#page=218", kind: "Correspondence", group: "House ethics review", date: "May 12, 2025",
+  },
+  reviewingCPA: {
+    label: "Reviewing CPA · Exhibit 4, pp. 201–205",
+    href: ethicsExhibits + "#page=201", kind: "Witness 1 interview", group: "House ethics review", date: "April 24, 2026",
+  },
+  partnerInterview: {
+    label: "Managing partner · Exhibit 2, pp. 64–67",
+    href: ethicsExhibits + "#page=64", kind: "Witness 3 interview", group: "House ethics review", date: "May 6, 2026",
+  },
+  liabilities: {
+    label: "Rose Lake Capital liabilities · Exhibit 2, pp. 87–88",
+    href: ethicsExhibits + "#page=87", kind: "Witness 3 interview", group: "House ethics review", date: "May 6, 2026",
+  },
+  mynettInterview: {
+    label: "Mynett on the K-1s · Exhibit 1, pp. 43–45",
+    href: ethicsExhibits + "#page=43", kind: "Witness 4 interview", group: "House ethics review", date: "May 19, 2026",
+  },
+  spouseGuide: {
+    label: "House filing guide · Schedule C, p. 62",
+    href: "https://ethics.house.gov/wp-content/uploads/2024/11/FDInstructionGuide_current_2023.pdf#page=62",
+    kind: "House instructions", group: "Disclosures",
+  },
+  combinedIncome: {
+    label: "Counsel’s combined income figure · Star Tribune",
+    href: "https://www.startribune.com/rep-ilhan-omar-updates-financial-disclosure-form-citing-accounting-error/601782854",
+    kind: "Reporting on counsel’s letter", group: "Reporting and responses", date: "April 20, 2026",
+  },
+  cannabisTimes: {
+    label: "605 Cannabis subpoena · New York Times",
+    href: "https://www.nytimes.com/2026/12/04/us/ilhan-omar-husband-investigation-cannabis.html",
+    kind: "Reporting", group: "Reporting and responses", date: "December 4, 2026",
+  },
+  cannabisTribune: {
+    label: "Records sought and IRS role · Star Tribune",
+    href: "https://www.startribune.com/feds-targeted-ilhan-omars-husbands-finances/601937269",
+    kind: "Reporting", group: "Reporting and responses", date: "December 5, 2026",
+  },
+  warrant: {
+    label: "D.C. warrant proceedings · 26-sw-318, p. 139",
+    href: "https://www.dcd.uscourts.gov/sites/dcd/files/26-sw-318.pdf#page=139",
+    kind: "Court records", group: "Court and campaign records",
+  },
+  warrantOrder: {
+    label: "Search safeguards and sealed evidence · Star Tribune",
+    href: "https://www.startribune.com/judge-orders-more-disclosure-of-ilhan-omar-search-warrant-key-evidence-sealed/601943432",
+    kind: "Reporting", group: "Reporting and responses", date: "December 11, 2026",
+  },
+  ociDocket: {
+    label: "OCI approval and dismissal · Entries 63 and 66",
+    href: bankerDocket + "#entry-63", kind: "Delaware docket 25-50822-BLS", group: "Court and campaign records",
+  },
+  withdrawal: {
+    label: "Banker’s withdrawal notice · Entry 75",
+    href: "https://storage.courtlistener.com/recap/gov.uscourts.deb.196880/gov.uscourts.deb.196880.75.0_1.pdf",
+    kind: "Court filing", group: "Court and campaign records", date: "September 15, 2026",
+  },
+  bankerAnswer: {
+    label: "Scheduling order and answer · Entries 77–78",
+    href: bankerDocket + "#entry-78", kind: "Docket descriptions only", group: "Court and campaign records",
+  },
   "annual2022": {
     "label": "2022 annual disclosure · 10053193",
     "href": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2022/10053193.pdf",
@@ -295,7 +374,7 @@ export const sources = {
   }
 } as const satisfies Record<string, Source>;
 export type SourceId = keyof typeof sources;
-export const sourceGroups: SourceGroup[] = ["Disclosures", "Court and campaign records", "Archived team", "Reporting and responses", "Mining appendix"];
+export const sourceGroups: SourceGroup[] = ["House ethics review", "Disclosures", "Court and campaign records", "Archived team", "Reporting and responses", "Mining appendix"];
 export const sections = [
   {
     "id": "overview",
@@ -583,29 +662,158 @@ export const timeline: { date: string; title: string; text: string; sourceId: So
     "title": "Claims preserved",
     "text": "The confirmed Alpha plan lists Hailer as excluded party 69, preserving claims against him without deciding liability.",
     "sourceId": "plan"
+  },
+  {
+    "date": "December 1, 2025",
+    "title": "Court approves the OCI compromise",
+    "text": "Entry 63 records the order approving the agreement among Byju’s Alpha, GLAS Trust and OCI Limited.",
+    "sourceId": "ociDocket"
+  },
+  {
+    "date": "January 23, 2026",
+    "title": "Byju’s Alpha files dismissal notice",
+    "text": "Entry 66 records the voluntary dismissal notice concerning OCI. The case against Rupin Banker continued.",
+    "sourceId": "ociDocket"
+  },
+  {
+    "date": "September 15, 2026",
+    "title": "Banker withdraws his dismissal motion",
+    "text": "Banker withdrew his own request for dismissal of the complaint.",
+    "sourceId": "withdrawal"
+  },
+  {
+    "date": "October 30, 2026",
+    "title": "Court sets a schedule",
+    "text": "Entry 77 records a stipulated scheduling order.",
+    "sourceId": "bankerAnswer"
+  },
+  {
+    "date": "November 30, 2026",
+    "title": "Banker files an answer",
+    "text": "Entry 78 records the answer and lists March 30, 2027 as the mediation deadline.",
+    "sourceId": "bankerAnswer"
   }
 ];
 export const updates: { date: string; isoDate: string; title: string; kind: string; text: string; sourceIds: SourceId[] }[] = [
+  {
+    "date": "December 17, 2026",
+    "isoDate": "2026-12-17",
+    "title": "House Ethics releases the report and six exhibits",
+    "kind": "Committee statement",
+    "text": "The committee said it was still reviewing the allegations. The Office of Congressional Conduct found strong evidence of inadvertent errors and recommended dismissal. The newly public exhibits include the May 2025 accountant’s email and testimony about large balances between related companies.",
+    "sourceIds": [
+      "ethicsRelease",
+      "occ",
+      "accountantEmail",
+      "reviewingCPA"
+    ]
+  },
+  {
+    "date": "December 11, 2026",
+    "isoDate": "2026-12-11",
+    "title": "Judge orders disclosure of search safeguards",
+    "kind": "Warrant proceedings",
+    "text": "The court ordered additional disclosure about how agents protected legislative materials during the October 12 search of Omar’s home. The probable-cause affidavit remained sealed. The released records do not establish a connection to the OCI transfers.",
+    "sourceIds": [
+      "warrant",
+      "warrantOrder"
+    ]
+  },
+  {
+    "date": "December 4, 2026",
+    "isoDate": "2026-12-04",
+    "title": "July subpoena to 605 Cannabis becomes public",
+    "kind": "Reporting · December 4–5",
+    "text": "The New York Times reported that prosecutors sought records of the cannabis dispute and correspondence involving Mynett and Hailer. On December 5, the Star Tribune described the role of an IRS special agent. Mynett was not a defendant in the civil suit. The reporting did not establish a connection to the Omar disclosure inquiry.",
+    "sourceIds": [
+      "cannabisTimes",
+      "cannabisTribune",
+      "cannabis"
+    ]
+  },
+  {
+    "date": "November 30, 2026",
+    "isoDate": "2026-11-30",
+    "title": "Banker answers the complaint",
+    "kind": "Delaware docket",
+    "text": "Entry 78 records Rupin Banker’s answer and a March 30, 2027 mediation deadline. The public PDF linked to this entry opened an unrelated case, so only the docket description is used here.",
+    "sourceIds": [
+      "bankerAnswer"
+    ]
+  },
+  {
+    "date": "October 30, 2026",
+    "isoDate": "2026-10-30",
+    "title": "Court enters scheduling order in the Banker case",
+    "kind": "Delaware docket",
+    "text": "Entry 77 records a stipulated scheduling order after Banker withdrew his dismissal motion. The docket description establishes the date.",
+    "sourceIds": [
+      "bankerAnswer"
+    ]
+  },
   {
     "date": "October 13, 2026",
     "isoDate": "2026-10-13",
     "title": "Pirro announces financial-disclosure investigation",
     "kind": "Public announcement",
-    "text": "U.S. Attorney Jeanine Pirro announced that her office was investigating Omar’s financial disclosures. The announcement follows the March amendments and the congressional watchdog’s September recommendation to dismiss the disclosure allegations. The home search reported on October 12 concerned a separate matter.",
+    "text": "U.S. Attorney Jeanine Pirro confirmed a federal inquiry into Omar’s financial disclosures. Axios separately reported that the October 12 search of Omar’s home concerned an immigration inquiry.",
     "sourceIds": [
       "pirro",
       "federal"
     ]
   },
   {
+    "date": "September 15, 2026",
+    "isoDate": "2026-09-15",
+    "title": "Rupin Banker withdraws his motion to dismiss",
+    "kind": "Court filing",
+    "text": "Banker withdrew his September 2025 motion. The notice leaves the allegations unresolved.",
+    "sourceIds": [
+      "withdrawal"
+    ]
+  },
+  {
     "date": "September 9, 2026",
     "isoDate": "2026-09-09",
-    "title": "OCC recommends dismissal in a 5–1 vote",
+    "title": "Reporters disclose the watchdog’s recommendation",
     "kind": "Reported watchdog action",
-    "text": "The Office of Congressional Conduct voted 5–1 to recommend dismissal of the disclosure allegations, according to the Minnesota Star Tribune. The Wall Street Journal reported reviewing the watchdog’s confidential findings. The reported action was an OCC recommendation to the House Ethics Committee.",
+    "text": "The Wall Street Journal and Minnesota Star Tribune reported on the confidential review. The OCC report released in December dates the vote to June 24 and the referral to August 12.",
     "sourceIds": [
+      "watchdog",
       "watchdogVote",
-      "watchdog"
+      "occ"
+    ]
+  },
+  {
+    "date": "August 12, 2026",
+    "isoDate": "2026-08-12",
+    "title": "House Ethics receives the referral",
+    "kind": "Committee record",
+    "text": "The House Ethics Committee received the OCC report recommending dismissal. The committee confirmed the date when it released the report in December.",
+    "sourceIds": [
+      "ethicsRelease",
+      "occ"
+    ]
+  },
+  {
+    "date": "June 24, 2026",
+    "isoDate": "2026-06-24",
+    "title": "Congressional watchdog votes 5–1 for dismissal",
+    "kind": "OCC vote",
+    "text": "The Office of Congressional Conduct adopted its findings. It questioned Omar’s oversight and the timing of the amendments but found strong evidence the errors were inadvertent.",
+    "sourceIds": [
+      "occ"
+    ]
+  },
+  {
+    "date": "May 19, 2026",
+    "isoDate": "2026-05-19",
+    "title": "Mynett explains how counsel found the error",
+    "kind": "Interview released December 17",
+    "text": "Mynett said counsel recognized a problem after reviewing his Schedule K-1s. He understood the revised income and asset entries to be based on those forms. Omar also spoke to investigators that day.",
+    "sourceIds": [
+      "mynettInterview",
+      "exhibits"
     ]
   },
   {
@@ -616,6 +824,28 @@ export const updates: { date: string; isoDate: string; title: string; kind: stri
     "text": "Omar’s 2025 annual report lists both business asset values as “None,” no Rose Lake partnership income and $201–$1,000 from eStCru. The filing covers calendar year 2025.",
     "sourceIds": [
       "annual"
+    ]
+  },
+  {
+    "date": "May 6, 2026",
+    "isoDate": "2026-05-06",
+    "title": "Partner describes Rose Lake Capital winding down",
+    "kind": "Interview released December 17",
+    "text": "Witness 3 described a company with at most two employees that had ceased operating. The managing partner put its 2024 liabilities above $11 million.",
+    "sourceIds": [
+      "partnerInterview",
+      "liabilities"
+    ]
+  },
+  {
+    "date": "April 24, 2026",
+    "isoDate": "2026-04-24",
+    "title": "CPA questions balances between related companies",
+    "kind": "Interview released December 17",
+    "text": "The CPA who reviewed the tax returns said repeated inquiries about the balances went unanswered. The CPA also said nobody asked the firm to inflate either valuation.",
+    "sourceIds": [
+      "reviewingCPA",
+      "exhibits"
     ]
   },
   {
@@ -633,11 +863,24 @@ export const updates: { date: string; isoDate: string; title: string; kind: stri
     "isoDate": "2026-03-26",
     "title": "Two years of business disclosures amended",
     "kind": "House disclosures",
-    "text": "Omar amended her 2023 and 2024 reports to list both business values as “None.” The 2024 amendment replaced the original Rose Lake income entry of “None” with $100,001–$1,000,000. The amended 2023 eStCru income rose from $201–$1,000 to $2,501–$5,000.",
+    "text": "Omar amended her 2023 and 2024 reports to list both business values as “None.” The 2024 amendment replaced the original Rose Lake income entry of “None” with $100,001–$1,000,000. The amended 2023 eStCru income rose from $201–$1,000 to $2,501–$5,000. On Schedule C of the 2023 amendment, both businesses appear as sources of spouse wages. The original listed none.",
     "sourceIds": [
       "annual2023",
       "amendment2023",
       "original",
+      "amendment",
+      "spouseGuide"
+    ]
+  },
+  {
+    "date": "February 27, 2026",
+    "isoDate": "2026-02-27",
+    "title": "Omar receives notice of the OCC review",
+    "kind": "Watchdog record",
+    "text": "The OCC notified Omar of the preliminary review that began February 26. She signed both amendments on March 26.",
+    "sourceIds": [
+      "occ",
+      "amendment2023",
       "amendment"
     ]
   },
@@ -649,6 +892,47 @@ export const updates: { date: string; isoDate: string; title: string; kind: stri
     "text": "House Oversight Chairman James Comer demanded audited financial statements, regulatory filings and business-travel records from Timothy Mynett. The letter covered travel involving the UAE, Somalia and Kenya and set a February 19 deadline.",
     "sourceIds": [
       "oversight"
+    ]
+  },
+  {
+    "date": "January 23, 2026",
+    "isoDate": "2026-01-23",
+    "title": "Byju’s Alpha files notice dismissing OCI",
+    "kind": "Delaware docket",
+    "text": "The notice concerned OCI Limited. Claims against Rupin Banker continued.",
+    "sourceIds": [
+      "ociDocket"
+    ]
+  },
+  {
+    "date": "December 1, 2025",
+    "isoDate": "2025-12-01",
+    "title": "Judge approves the OCI agreement",
+    "kind": "Delaware docket",
+    "text": "Entry 63 records approval of the compromise with OCI. The plaintiff filed its dismissal notice the following January.",
+    "sourceIds": [
+      "ociDocket"
+    ]
+  },
+  {
+    "date": "May 14, 2025",
+    "isoDate": "2025-05-14",
+    "title": "Omar signs the original 2024 disclosure",
+    "kind": "House filing",
+    "text": "Omar reported business interests in brackets totaling about $6–30 million. Rose Lake Capital partnership income appeared as “None.”",
+    "sourceIds": [
+      "original"
+    ]
+  },
+  {
+    "date": "May 12, 2025",
+    "isoDate": "2025-05-12",
+    "title": "Accountant sends figures for both businesses",
+    "kind": "Email released December 17, 2026",
+    "text": "After Mynett’s May 5 request, the accountant supplied company assets and income from the 2024 returns. The asset figures excluded the effect of liabilities.",
+    "sourceIds": [
+      "accountantEmail",
+      "occ"
     ]
   },
   {

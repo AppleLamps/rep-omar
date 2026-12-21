@@ -3,29 +3,17 @@ import Hero from "@/components/Hero";
 import UpdatesBanner from "@/components/UpdatesBanner";
 import StatCards from "@/components/StatCards";
 import TransferEvidence from "@/components/TransferEvidence";
-import FinancialTable from "@/components/FinancialTable";
+import AccountingEvidence from "@/components/AccountingEvidence";
 import PeopleSection from "@/components/PeopleSection";
 import ReportSection from "@/components/ReportSection";
 import SourcesSection from "@/components/SourcesSection";
-import SourceLink, { Citations } from "@/components/SourceLink";
+import { Citations } from "@/components/SourceLink";
 
 export default function Home() {
   return <main id="main-content" tabIndex={-1}>
     <Hero />
     <StatCards />
-    <ReportSection id="papertiger" eyebrow="The disclosure reversal" title="Millions in reported value. Then “None”." intro="The most direct evidence comes from Omar’s own filings. On March 26, 2026, she revised two years of financial disclosures for Rose Lake Capital LLC and eStCru LLC, her husband Tim Mynett’s businesses.">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <article className="profile-card"><p className="eyebrow text-red-800">2024 report · filed May 14, 2025</p><h3 className="mt-3 text-2xl font-bold">Roughly $6–30 million</h3><p className="mt-3 text-sm leading-6 text-slate-700">Omar listed Rose Lake Capital LLC at $5,000,001–$25,000,000 and eStCru LLC at $1,000,001–$5,000,000. The same report listed no Rose Lake partnership income.</p><Citations ids={["original"]} /></article>
-        <article className="profile-card border-red-200 bg-red-50"><p className="eyebrow text-red-800">Amendments · filed March 26, 2026</p><h3 className="mt-3 text-2xl font-bold">Both asset values: “None”</h3><p className="mt-3 text-sm leading-6 text-slate-700">Both the 2023 and 2024 amendments list “None” for the two business values. The revised 2024 report adds $100,001–$1,000,000 in Rose Lake partnership income.</p><Citations ids={["amendment2023", "amendment"]} /></article>
-      </div>
-      <div className="mt-6 max-w-3xl space-y-4 text-base leading-7 text-slate-700">
-        <p>That revision changed the public account of the family’s business finances: millions in reported asset value were replaced, while a substantial income entry appeared. The asset brackets describe reported valuations; changing them does not show money leaving a bank account.</p>
-        <p>Omar’s office attributed the original valuations to an accounting error involving liabilities. The explanation puts the underlying accounting at the center of the story. Which ownership interests and liabilities produced the original numbers? What paid the Rose Lake income later added to the filing?</p>
-        <Citations ids={["original", "amendment", "followup"]} />
-      </div>
-      <div className="mt-8"><h3 className="mb-5 text-xl font-bold">The filings, side by side</h3><FinancialTable /></div>
-      <p className="mt-5 text-sm leading-6 text-slate-600">The next annual report, filed May 13, 2026 for calendar year 2025, again lists both business values as “None,” no Rose Lake partnership income and $201–$1,000 from eStCru. <SourceLink id="annual">Read the 2025 report</SourceLink>.</p>
-    </ReportSection>
+    <AccountingEvidence />
     <TransferEvidence />
     <PeopleSection />
     <ReportSection id="money" eyebrow="Before Rose Lake" title="Omar’s campaign paid about $2.9 million to Mynett’s firm">
@@ -39,24 +27,50 @@ export default function Home() {
         <article className="profile-card"><p className="eyebrow text-red-800">Cannabis ventures</p><h3 className="mt-3 text-xl font-bold">A disputed $3.5 million and a $1.2 million payoff</h3><p className="mt-3 text-sm leading-6 text-slate-700">In a December 2022 Minnesota complaint, investors alleged that roughly $3.5 million entrusted for cannabis ventures had not been deployed or returned as promised. The defendants included Hailer, eST Ventures and the Badlands entities. Mynett was mentioned in the complaint but was not a defendant.</p><p className="mt-3 text-sm leading-6 text-slate-700">The complaint challenged an explanation that funds were held by the Treasury’s Office of Foreign Assets Control. Reporting describes a 2023 settlement, a default and a final $1.2 million payoff in July 2024. The alleged OFAC hold was disputed; the cited records do not establish that OCI funded the payoff.</p><Citations ids={["cannabis", "reformer", "settlements", "followup"]} /></article>
         <article className="profile-card"><p className="eyebrow text-red-800">Wine venture</p><h3 className="mt-3 text-xl font-bold">A $300,000 investment and a promised 200% return</h3><p className="mt-3 text-sm leading-6 text-slate-700">The eStCru dispute centered on a reported promise of a 200% return within 18 months. After the investor’s $300,000 principal was returned, he sued for at least $780,000. Mynett and Hailer denied defrauding him.</p><p className="mt-3 text-sm leading-6 text-slate-700">The investor’s attorney later said the case settled and the agreed amount was paid; the suit was dropped in November 2024, according to reporting. On April 4, 2026, nine days after Omar amended the disclosures, eStCru filed its cancellation certificate, signed by Hailer.</p><Citations ids={["reformer", "followup", "winery"]} /></article>
       </div>
-      <article className="mt-5 rounded-xl border border-red-200 bg-red-50 p-5 sm:p-7"><h3 className="text-xl font-bold">The $60 billion marketing number</h3><p className="mt-3 max-w-3xl text-sm leading-6 text-slate-700">Rose Lake’s archived team page displayed “$60B” and “AUM” beneath “Unparalleled Experience.” That presentation left a consequential question: did the number describe assets Rose Lake managed, or experience its team brought from other jobs? On February 5, 2026, House Oversight Chairman James Comer demanded Mynett’s audited financial statements and regulatory filings, directly challenging the firm’s asset-management claim.</p><Citations ids={["team", "oversight"]} /></article>
+      <article className="profile-card mt-5">
+        <p className="eyebrow text-red-800">July 2026 subpoena · Reported December 4–5, 2026</p>
+        <h3 className="mt-3 text-xl font-bold">Federal prosecutors sought the cannabis case records</h3>
+        <p className="mt-3 max-w-3xl leading-7 text-slate-700">A Washington prosecutor issued a grand jury subpoena to 605 Cannabis for records supporting the civil allegations and correspondence involving Mynett, Hailer and their associates. The Minnesota Star Tribune reported that an IRS special agent in Duluth handled the request.</p>
+        <p className="mt-3 max-w-3xl leading-7 text-slate-700">Hailer said Mynett had no involvement in the deal. The reporting does not establish a connection to the inquiry into Omar’s disclosures or a criminal charge arising from the subpoena.</p>
+        <Citations ids={["cannabisTimes", "cannabisTribune"]} />
+      </article>
+      <article className="mt-5 rounded-xl border border-red-200 bg-red-50 p-5 sm:p-7">
+        <h3 className="text-xl font-bold">What did Rose Lake’s $60 billion claim measure?</h3>
+        <p className="mt-3 max-w-3xl leading-7 text-slate-700">Rose Lake’s archived team page displayed “$60B” and “AUM” under “Unparalleled Experience.” On February 5, 2026, House Oversight Chairman James Comer demanded audited financial statements and regulatory filings from Mynett.</p>
+        <Citations ids={["team", "oversight"]} />
+        <p className="mt-4 max-w-3xl leading-7 text-slate-700">On May 6, 2026, the managing partner said Rose Lake Capital LLC had employed at most two people and was winding down after ceasing operations. The two founding partners began with equal shares, both of which later declined. The interview gives neither a final ownership split nor a dissolution date.</p>
+        <p className="mt-3 max-w-3xl leading-7 text-slate-700">A firm’s own balance sheet cannot tell us how much client money it managed. Did the $60 billion represent assets under Rose Lake’s management or experience its advisers gained elsewhere?</p>
+        <Citations ids={["partnerInterview", "accountantEmail"]} />
+      </article>
     </ReportSection>
-    <ReportSection id="status" eyebrow="October 13, 2026" title="The disclosure investigation reaches federal prosecutors">
-      <div className="max-w-3xl space-y-4 text-base leading-7 text-slate-700">
-        <p>U.S. Attorney Jeanine Pirro announced on October 13 that her office was investigating Omar’s financial disclosures. The announcement opens a new stage of scrutiny; it is not a finding that Omar committed a crime.</p>
+    <ReportSection id="status" eyebrow="December 17, 2026 · House Ethics" title="The watchdog voted to dismiss. The committee continued its review.">
+      <div className="max-w-3xl space-y-4 leading-7 text-slate-700">
+        <p>The Office of Congressional Conduct voted 5–1 on June 24, 2026 to recommend dismissal. The House Ethics Committee received the referral on August 12. News outlets reported the recommendation on September 9. On December 17, the committee published the report and six exhibits and said its own review continued.</p>
+        <Citations ids={["ethicsRelease", "occ", "exhibits", "watchdogVote"]} />
+        <h3 className="pt-3 text-xl font-bold text-slate-900">Who checked the figures before Omar signed?</h3>
+        <p>In September 2025, Omar publicly dismissed criticism of the figures, saying they reflected the businesses as a whole. The watchdog said that defense itself pointed to a reporting error. The form called for the value of Mynett’s shares. She told investigators she left the business entries to her husband and counsel and would not have noticed the jump in Rose Lake’s reported value. The OCC found that Mynett had doubts about the figures but feared that challenging his accountant might look like an effort to influence them.</p>
+        <p>The OCC notified Omar on February 27, 2026. She signed the amendments on March 26. The watchdog questioned the delay and her oversight of the filings, credited her cooperation and found strong evidence the errors were inadvertent. It did not establish knowing or willful misreporting.</p>
+        <Citations ids={["occ", "amendment2023", "amendment"]} />
+        <h3 className="pt-3 text-xl font-bold text-slate-900">The federal inquiries</h3>
+        <p>On October 13, 2026, U.S. Attorney Jeanine Pirro confirmed that her office was investigating Omar’s financial disclosures. Axios reported that the October 12 home search concerned a separate immigration inquiry.</p>
         <Citations ids={["pirro", "federal"]} />
-        <p>A month earlier, the Office of Congressional Conduct voted 5–1 to recommend dismissing the disclosure allegations, according to September 9 reporting. The Wall Street Journal reported reviewing the watchdog’s confidential findings. That recommendation concerns the disclosure case; the Byju’s litigation over the Rose Lake wires has its own parties, claims and court record.</p>
-        <Citations ids={["watchdogVote", "watchdog"]} />
+        <p>On December 11, a judge ordered more disclosure about safeguards for legislative materials during the search. The probable-cause affidavit remained sealed. The released records do not connect the search to the $11.25 million in OCI wires.</p>
+        <Citations ids={["warrant", "warrantOrder"]} />
       </div>
       <p className="mt-5 text-sm"><Link href="/updates" className="source-link text-red-800">Dates, developments and corrections →</Link></p>
     </ReportSection>
     <ReportSection id="conflict" eyebrow="The accounting still owed to the public" title="Publish the accounts behind the disclosures." dark>
       <p className="mb-6 max-w-3xl text-base leading-7 text-slate-200">Omar signed the filings. Mynett held the disclosed business interests. Hailer gave the sworn account of the wires. Each should answer for the part of the record that bears their name.</p>
       <div className="grid gap-4 md:grid-cols-2">
-        {[{title:"Omar: explain the valuation reversal",text:"Release the accounting work, ownership figures and liabilities behind the original business values and the March 2026 amendments."},{title:"Mynett: identify the Rose Lake income",text:"Explain the clients, services and distributions behind the $100,001–$1,000,000 partnership-income bracket added to the 2024 report."},{title:"Hailer: account for the $11.25 million",text:"Release the transactions showing what happened after OCI’s two wires, including any repayment, retained fee or onward transfer."},{title:"Rose Lake: substantiate the investment pitch",text:"Explain the $60 billion AUM presentation and release the records supporting it, along with the business relationships between the Rose Lake entities."}].map(item => <article key={item.title} className="evidence-card"><h3 className="text-lg font-bold">{item.title}</h3><p className="mt-3 text-sm leading-6 text-slate-300">{item.text}</p></article>)}
+        {[
+          {title:"Which companies owed the money?",text:"Publish the year-end balances between related companies. Identify the parties, the underlying transactions and any subsequent payments or write-offs."},
+          {title:"Which payments did Omar report?",text:"Reconcile the 2023 spouse wages with partnership distributions. Show the K-1 entries behind each company’s share of the $216,200 cited by counsel for 2024."},
+          {title:"Where did the $11.25 million go?",text:"Release the transactions after OCI’s two wires to Rose Lake Inc., including any repayment, retained fee or onward transfer."},
+          {title:"What supported the investment pitch?",text:"Document the assets behind the $60 billion figure and any business relationship between the two Rose Lake entities."},
+        ].map(item => <article key={item.title} className="evidence-card"><h3 className="text-lg font-bold">{item.title}</h3><p className="mt-3 text-sm leading-6 text-slate-300">{item.text}</p></article>)}
       </div>
-      <p className="mt-6 max-w-3xl text-base leading-7 text-slate-200">A signed disclosure is supposed to let the public see a lawmaker’s financial interests. When million-dollar valuations are rewritten and substantial income appears only in an amendment, the public deserves the accounting behind the correction.</p>
-      <Citations ids={["original", "amendment2023", "amendment", "declaration", "oversight"]} light />
+      <p className="mt-6 max-w-3xl text-base leading-7 text-slate-200">A signed disclosure is supposed to let the public see a lawmaker’s financial interests. The email explains where the figures came from. The books would show what transactions produced them.</p>
+      <Citations ids={["reviewingCPA", "amendment2023", "combinedIncome", "declaration", "oversight"]} light />
     </ReportSection>
     <div className="print-hidden bg-slate-50 py-5 sm:py-6"><div className="page-container"><UpdatesBanner /></div></div>
     <SourcesSection />
